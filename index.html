@@ -695,8 +695,11 @@
         const voteProgress = document.getElementById('vote-progress');
         const voteMsg = document.getElementById('vote-msg');
 
+        // API Base URL
+        const API_BASE_URL = 'https://imed-la73.onrender.com';
+
         // Fetch current count on load
-        fetch('/api/vote-count')
+        fetch(`${API_BASE_URL}/api/vote-count`)
             .then(res => res.json())
             .then(data => {
                 voteCounter.innerText = data.count.toLocaleString();
@@ -719,7 +722,7 @@
             voteBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> جاري التسجيل...';
 
             try {
-                const response = await fetch('/api/vote', {
+                const response = await fetch(`${API_BASE_URL}/api/vote`, {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify({ name, email })
